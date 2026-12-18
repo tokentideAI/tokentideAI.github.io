@@ -1,0 +1,117 @@
+---
+title: "ICLR 2027 | TokenTide AI Introduces Meta-Solver: A Unified Framework for Optimization Modeling and Automatic Algorithm Design"
+author: "TokenTide AI"
+date: "2026-12-18"
+categories: [LLMs, Optimization Modeling, Reinforcement Learning]
+---
+
+Recently, TokenTide AI's research paper in optimization and automatic algorithm design, **"LLMs as Adaptive Meta-Solvers: Strategy-Diverse RL for Industrial-Scale Optimization,"** was officially accepted by the top-tier AI conference **ICLR 2027**.
+
+With **TokenTide AI** serving as the first corresponding institution, this research was conducted in collaboration with researchers from **Alibaba Group, East China Normal University, Fudan University, The University of Hong Kong, Shanghai Jiao Tong University, and Stanford University**. The paper, model weights, training data, and evaluation code are now publicly available.
+
+* 📄 **Paper**: [arXiv:2609.34427](https://arxiv.org/abs/2609.34427)
+* 💻 **GitHub**: [tokentideAI/LLMMetaSolver](https://github.com/tokentideAI/LLMMetaSolver)
+* 🤗 **Hugging Face**: [tokentideAI](https://huggingface.co/tokentideAI)
+
+## 1. From "Modeling Assistant" to "Adaptive Full-Stack OR Algorithm Engineer"
+
+As large language models (LLMs) demonstrate the ability to solve challenging math competition problems, contribute to complex software engineering projects, and even drive frontier scientific discovery, a question of greater industrial value comes into focus:
+
+**Can an LLM act like a professional operations research (OR) engineer—understanding business requirements, processing complex data, autonomously designing algorithms, and ultimately solving real-world, large-scale optimization problems?**
+
+Traditional research on LLMs for optimization has largely focused on translating natural language into mathematical models (*Learning to Model*). However, in real-world manufacturing and business operations, OR engineers must flexibly choose different solving approaches depending on a problem's mathematical structure, data scale, and computational constraints.
+
+To address this, we propose **SDRL (Strategy-Diverse Reinforcement Learning)** for building an Adaptive Meta-Solver, enabling a single LLM to autonomously select and execute three complementary computational paradigms based on problem characteristics:
+
+* 🧮 **Solver-Integrated Reasoning**: Formulating mathematical optimization models and invoking specialized solvers to compute solutions.
+* 🧩 **Exact Combinatorial Algorithms**: Identifying and exploiting special mathematical structures in a problem to design and implement tailored exact algorithms.
+* 🔍 **Heuristic Search**: Tackling large-scale, high-complexity optimization problems using heuristic algorithms and search strategies to find high-quality solutions within limited computational budgets.
+
+During training, SDRL introduces a correctness-gated **Hierarchical Diversity Reward**, awarding diversity bonuses only to verified solution trajectories. This encourages the model to explore diverse solving paths both across different computational paradigms and within each paradigm.
+At the same time, we adopt **hybrid-format training combining self-contained textual inputs and file-grounded inputs**, equipping the model to dynamically read external data files at runtime, parse data structures, and model and solve industrial-scale optimization problems.
+
+## 2. Key Experimental Results
+
+### 1. Classical Optimization Modeling Benchmarks (NL-to-Opt): 32B Model Matches Frontier LLMs
+
+We conduct a systematic evaluation across seven optimization benchmarks: six self-contained textual datasets (NL4Opt, MAMO-EasyLP, MAMO-ComplexLP, IndustryOR, OptMATH-Bench, and OptiBench) and **MIPLIB-NL**, an industrial-scale benchmark requiring dynamic reading of external data files at runtime.
+
+Following the strict objective-matching protocol of SIRL, a solution is counted as correct only if the program executes successfully and the relative error between the computed result and the reference objective value is less than $10^{-6}$.
+
+| Method | NL4Opt | MAMO-E | MAMO-C | Ind-OR | OptMath | OptiBench | MIPLIB-NL | Avg. |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Base Models** |  |  |  |  |  |  |  |  |
+| Qwen3-4B-Instruct-2507 | 72.7 | 68.9 | 42.4 | 40.0 | 17.5 | 54.1 | 7.7 | 43.3 |
+| Qwen3-32B | 85.3 | 88.8 | 66.0 | 39.0 | 17.5 | 60.0 | 10.5 | 52.4 |
+| **Fine-tuned Models** |  |  |  |  |  |  |  |  |
+| ORLM-Llama3-8B* | 85.7 | 82.3 | 37.4 | 24.0 | 2.6 | 51.1 | 0.6 | 40.5 |
+| OptMATH-Qwen2.5-32B* | 95.9 | 89.9 | 54.1 | 31.0 | 34.7 | 66.1 | 5.5 | 53.9 |
+| SIRL-Qwen2.5-32B* | **98.0** | 94.6 | 61.1 | 42.0 | 45.8 | 67.4 | 1.4 | 58.6 |
+| StepORLM-Qwen3-8B | 89.8 | 89.9 | 52.2 | 40.0 | 14.5 | 56.5 | 0.9 | 49.1 |
+| **SDRL-Qwen3-4B (Ours)** | 96.3 | 92.4 | 79.3 | 55.0 | 41.0 | 67.1 | 23.6 | **64.6** |
+| **SDRL-Qwen3-32B (Ours)** | 96.3 | **96.0** | **81.8** | **56.0** | **59.0** | **69.1** | **30.0** | **69.7** |
+| **Frontier Models** |  |  |  |  |  |  |  |  |
+| DeepSeek-V4-Pro | 95.5 | 90.0 | 87.2 | 63.0 | 49.4 | 66.9 | 28.2 | 68.6 |
+| Qwen3.5-397B-A17B | 94.7 | 91.4 | 81.3 | 64.0 | 42.2 | 65.5 | 32.3 | 67.3 |
+| GPT-5.5 | 95.5 | 93.8 | 92.1 | 67.0 | 40.4 | 69.6 | 29.1 | 69.6 |
+
+*Note: All numbers represent Pass@1 (%); * denotes results cited from original papers or reproduced evaluations.*
+
+* **Small models deliver specialized superiority.** With just **4B parameters**, SDRL-Qwen3-4B achieves an average accuracy of **64.6%**, outperforming all previously compared specialized NL-to-Opt fine-tuned models—including SIRL and OptMATH, which are eight times larger.
+* **32B model rivals frontier LLMs.** SDRL-Qwen3-32B reaches an average accuracy of **69.7%**, on par with GPT-5.5 (69.6%) and DeepSeek-V4-Pro (68.6%).
+* **Significant gains on industrial-scale optimization.** On MIPLIB-NL, all previously compared fine-tuned models scored below 6%, whereas SDRL's 4B and 32B models achieve **23.6% and 30.0%**, respectively.
+
+### 2. FrontierOR Industrial Benchmark: QTE Score Reaches 2.0–2.2× the Baseline
+
+In real-world industrial settings, optimization tasks require more than a good objective value—solutions must satisfy all operational constraints and be solved efficiently within limited computational resources.
+
+To evaluate this, we test on **FrontierOR**, a more computationally demanding benchmark with diverse problem structures. FrontierOR incorporates independent **Feasibility Verification** to jointly assess execution, feasibility, solution quality, and computational efficiency under a 3,600-second time limit per instance.
+
+| Model | Full Execution | Full Feasibility | Full Quality | Full QTE | Hard Execution | Hard Feasibility | Hard Quality | Hard QTE |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Claude Opus 4.6 | 0.93 | 0.62 | 0.48 | 0.31 | 0.94 | 0.60 | 0.44 | 0.32 |
+| GPT-5.3-Codex | 0.98 | 0.60 | 0.48 | 0.26 | 0.98 | 0.49 | 0.30 | 0.18 |
+| Gemini 3.1 Pro | 0.93 | 0.61 | 0.52 | 0.25 | 1.00 | 0.64 | 0.44 | 0.22 |
+| DeepSeek-R1 | 0.74 | 0.42 | 0.31 | 0.17 | 0.82 | 0.37 | 0.20 | 0.11 |
+| **SDRL-Qwen3-32B** | **0.90** | **0.33** | **0.26** | **0.18** | **0.88** | **0.29** | **0.22** | **0.22** |
+
+Notably, on the hard subset's QTE metric, **SDRL-Qwen3-32B ties Gemini 3.1 Pro and outperforms both GPT-5.3-Codex and DeepSeek-R1**.
+
+### 3. Automatic Algorithm Design (AAD): From Mathematical Modeling to Algorithm Design
+
+To further examine whether strategy-diverse training transfers to Automatic Algorithm Design (AAD) tasks, we compare SDRL against representative LLM-based AAD frameworks, **EoH (Evolution of Heuristics)** and **FunSearch**.
+
+On Online Bin Packing, SDRL demonstrates strong algorithm generation capability and computational scalability. Across all three instance scales with capacity 500, the number of bins used by SDRL matches the reference lower bound.
+
+| Method | 1k_C100 | 5k_C100 | 10k_C100 | 1k_C500 | 5k_C500 | 10k_C500 |
+| --- | --- | --- | --- | --- | --- | --- |
+| First Fit | 5.32 | 4.40 | 4.44 | 4.97 | 4.27 | 4.28 |
+| FunSearch | 3.78 | 0.80 | 0.33 | 6.75 | 1.47 | 0.74 |
+| EoH | 2.24 | 0.80 | 0.61 | 2.13 | 0.78 | 0.61 |
+| **SDRL (Ours)** | **0.709** | **0.432** | **0.313** | **0.000** | **0.000** | **0.000** |
+
+*Note: Metric shows excess bins over the reference lower bound (%). Lower is better.*
+
+Without task-specific evolutionary tuning, SDRL also reaches the best-known solutions with a **0.000%** gap on the `rd100` and `u159` instances of the **Traveling Salesman Problem (TSP)**, and outperforms traditional heuristics as well as neural combinatorial optimization baselines on multiple instances of **Flow Shop Scheduling**.
+
+These results offer initial evidence that strategy-diverse reinforcement learning can transfer to automatic algorithm design, pointing to a new direction that bridges **LLM-based optimization modeling and automatic algorithm design**.
+
+## 3. From Learning to Model, to Learning to Solve, to Learning to Improve
+
+Our current experiments validate this approach primarily at the 32B scale. Next, leveraging our proprietary high-quality synthetic data, the team will scale up model sizes to build a top-tier domestic foundation model for intelligent decision-making. On the research front, we will focus on **Recursive Self-Improvement (RSI)**—enabling LLMs to reuse high-quality algorithms, accumulate solving experience, and leverage verifiable feedback to continuously improve both optimization algorithms and their own algorithm design capabilities, ultimately extending to open-ended business decision-making and industrial optimization workflows.
+
+Over the past two years, TokenTide AI has gradually established a three-stage technical roadmap centered on how LLMs can solve real-world, industrial-scale optimization problems:
+
+| Research Stage | Representative Work | Core Objective |
+| --- | --- | --- |
+| 2025 | SIRL · NeurIPS 2025 | **Learning to Model** |
+| 2026 | SDRL · ICLR 2027 | **Learning to Solve** |
+| Next Stage | OptRSI · In Progress | **Learning to Improve** |
+
+## About TokenTide AI
+
+Founded in Beijing, TokenTide AI is an AI startup focused on **LLMs for Decision-Making**, dedicated to the deep integration of large language models, planning, and optimization into real-world industrial scenarios.
+
+Backed by proprietary core technologies—including **Instance Identity Extraction**, **Instance-Grounded Synthesis**, **Simulation-Grounded Synthesis**, and **Reasoning Reconstruction**—the team has built a large-scale, executable, and verifiable data instance library covering business operations, industrial manufacturing, and power and energy systems. This serves as a foundational data and environment infrastructure for domain-specific LLM post-training and agent capability evaluation.
+
+Looking ahead, we will continue to invest deeply in **large-scale verifiable data synthesis, RL sandboxes, automatic algorithm design, and recursive self-improvement**, advancing the practical adoption of AI in complex business decision-making and industrial optimization.

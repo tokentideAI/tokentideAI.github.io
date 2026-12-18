@@ -2,6 +2,7 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/03_sdrl.html",
       "/posts/02_optharness.html",
       "/posts/01_info_theory.html"
     ]

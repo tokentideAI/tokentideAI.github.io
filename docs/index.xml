@@ -10,7 +10,437 @@
 <atom:link href="https://tokenTideAI.github.io/index.xml" rel="self" type="application/rss+xml"/>
 <description>LLMs, Planning, Decision Making</description>
 <generator>quarto-1.9.38</generator>
-<lastBuildDate>Sat, 15 Aug 2026 16:00:00 GMT</lastBuildDate>
+<lastBuildDate>Thu, 17 Dec 2026 16:00:00 GMT</lastBuildDate>
+<item>
+  <title>ICLR 2027 | TokenTide AI Introduces Meta-Solver: A Unified Framework for Optimization Modeling and Automatic Algorithm Design</title>
+  <dc:creator>TokenTide AI</dc:creator>
+  <link>https://tokenTideAI.github.io/posts/03_sdrl.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p>Recently, TokenTide AI’s research paper in optimization and automatic algorithm design, <strong>“LLMs as Adaptive Meta-Solvers: Strategy-Diverse RL for Industrial-Scale Optimization,”</strong> was officially accepted by the top-tier AI conference <strong>ICLR 2027</strong>.</p>
+<p>With <strong>TokenTide AI</strong> serving as the first corresponding institution, this research was conducted in collaboration with researchers from <strong>Alibaba Group, East China Normal University, Fudan University, The University of Hong Kong, Shanghai Jiao Tong University, and Stanford University</strong>. The paper, model weights, training data, and evaluation code are now publicly available.</p>
+<ul>
+<li>📄 <strong>Paper</strong>: <a href="https://arxiv.org/abs/2609.34427">arXiv:2609.34427</a></li>
+<li>💻 <strong>GitHub</strong>: <a href="https://github.com/tokentideAI/LLMMetaSolver">tokentideAI/LLMMetaSolver</a></li>
+<li>🤗 <strong>Hugging Face</strong>: <a href="https://huggingface.co/tokentideAI">tokentideAI</a></li>
+</ul>
+<section id="from-modeling-assistant-to-adaptive-full-stack-or-algorithm-engineer" class="level2">
+<h2 class="anchored" data-anchor-id="from-modeling-assistant-to-adaptive-full-stack-or-algorithm-engineer">1. From “Modeling Assistant” to “Adaptive Full-Stack OR Algorithm Engineer”</h2>
+<p>As large language models (LLMs) demonstrate the ability to solve challenging math competition problems, contribute to complex software engineering projects, and even drive frontier scientific discovery, a question of greater industrial value comes into focus:</p>
+<p><strong>Can an LLM act like a professional operations research (OR) engineer—understanding business requirements, processing complex data, autonomously designing algorithms, and ultimately solving real-world, large-scale optimization problems?</strong></p>
+<p>Traditional research on LLMs for optimization has largely focused on translating natural language into mathematical models (<em>Learning to Model</em>). However, in real-world manufacturing and business operations, OR engineers must flexibly choose different solving approaches depending on a problem’s mathematical structure, data scale, and computational constraints.</p>
+<p>To address this, we propose <strong>SDRL (Strategy-Diverse Reinforcement Learning)</strong> for building an Adaptive Meta-Solver, enabling a single LLM to autonomously select and execute three complementary computational paradigms based on problem characteristics:</p>
+<ul>
+<li>🧮 <strong>Solver-Integrated Reasoning</strong>: Formulating mathematical optimization models and invoking specialized solvers to compute solutions.</li>
+<li>🧩 <strong>Exact Combinatorial Algorithms</strong>: Identifying and exploiting special mathematical structures in a problem to design and implement tailored exact algorithms.</li>
+<li>🔍 <strong>Heuristic Search</strong>: Tackling large-scale, high-complexity optimization problems using heuristic algorithms and search strategies to find high-quality solutions within limited computational budgets.</li>
+</ul>
+<p>During training, SDRL introduces a correctness-gated <strong>Hierarchical Diversity Reward</strong>, awarding diversity bonuses only to verified solution trajectories. This encourages the model to explore diverse solving paths both across different computational paradigms and within each paradigm. At the same time, we adopt <strong>hybrid-format training combining self-contained textual inputs and file-grounded inputs</strong>, equipping the model to dynamically read external data files at runtime, parse data structures, and model and solve industrial-scale optimization problems.</p>
+</section>
+<section id="key-experimental-results" class="level2">
+<h2 class="anchored" data-anchor-id="key-experimental-results">2. Key Experimental Results</h2>
+<section id="classical-optimization-modeling-benchmarks-nl-to-opt-32b-model-matches-frontier-llms" class="level3">
+<h3 class="anchored" data-anchor-id="classical-optimization-modeling-benchmarks-nl-to-opt-32b-model-matches-frontier-llms">1. Classical Optimization Modeling Benchmarks (NL-to-Opt): 32B Model Matches Frontier LLMs</h3>
+<p>We conduct a systematic evaluation across seven optimization benchmarks: six self-contained textual datasets (NL4Opt, MAMO-EasyLP, MAMO-ComplexLP, IndustryOR, OptMATH-Bench, and OptiBench) and <strong>MIPLIB-NL</strong>, an industrial-scale benchmark requiring dynamic reading of external data files at runtime.</p>
+<p>Following the strict objective-matching protocol of SIRL, a solution is counted as correct only if the program executes successfully and the relative error between the computed result and the reference objective value is less than <img src="https://latex.codecogs.com/png.latex?10%5E%7B-6%7D">.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>NL4Opt</th>
+<th>MAMO-E</th>
+<th>MAMO-C</th>
+<th>Ind-OR</th>
+<th>OptMath</th>
+<th>OptiBench</th>
+<th>MIPLIB-NL</th>
+<th>Avg.</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Base Models</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Qwen3-4B-Instruct-2507</td>
+<td>72.7</td>
+<td>68.9</td>
+<td>42.4</td>
+<td>40.0</td>
+<td>17.5</td>
+<td>54.1</td>
+<td>7.7</td>
+<td>43.3</td>
+</tr>
+<tr class="odd">
+<td>Qwen3-32B</td>
+<td>85.3</td>
+<td>88.8</td>
+<td>66.0</td>
+<td>39.0</td>
+<td>17.5</td>
+<td>60.0</td>
+<td>10.5</td>
+<td>52.4</td>
+</tr>
+<tr class="even">
+<td><strong>Fine-tuned Models</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>ORLM-Llama3-8B*</td>
+<td>85.7</td>
+<td>82.3</td>
+<td>37.4</td>
+<td>24.0</td>
+<td>2.6</td>
+<td>51.1</td>
+<td>0.6</td>
+<td>40.5</td>
+</tr>
+<tr class="even">
+<td>OptMATH-Qwen2.5-32B*</td>
+<td>95.9</td>
+<td>89.9</td>
+<td>54.1</td>
+<td>31.0</td>
+<td>34.7</td>
+<td>66.1</td>
+<td>5.5</td>
+<td>53.9</td>
+</tr>
+<tr class="odd">
+<td>SIRL-Qwen2.5-32B*</td>
+<td><strong>98.0</strong></td>
+<td>94.6</td>
+<td>61.1</td>
+<td>42.0</td>
+<td>45.8</td>
+<td>67.4</td>
+<td>1.4</td>
+<td>58.6</td>
+</tr>
+<tr class="even">
+<td>StepORLM-Qwen3-8B</td>
+<td>89.8</td>
+<td>89.9</td>
+<td>52.2</td>
+<td>40.0</td>
+<td>14.5</td>
+<td>56.5</td>
+<td>0.9</td>
+<td>49.1</td>
+</tr>
+<tr class="odd">
+<td><strong>SDRL-Qwen3-4B (Ours)</strong></td>
+<td>96.3</td>
+<td>92.4</td>
+<td>79.3</td>
+<td>55.0</td>
+<td>41.0</td>
+<td>67.1</td>
+<td>23.6</td>
+<td><strong>64.6</strong></td>
+</tr>
+<tr class="even">
+<td><strong>SDRL-Qwen3-32B (Ours)</strong></td>
+<td>96.3</td>
+<td><strong>96.0</strong></td>
+<td><strong>81.8</strong></td>
+<td><strong>56.0</strong></td>
+<td><strong>59.0</strong></td>
+<td><strong>69.1</strong></td>
+<td><strong>30.0</strong></td>
+<td><strong>69.7</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>Frontier Models</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>DeepSeek-V4-Pro</td>
+<td>95.5</td>
+<td>90.0</td>
+<td>87.2</td>
+<td>63.0</td>
+<td>49.4</td>
+<td>66.9</td>
+<td>28.2</td>
+<td>68.6</td>
+</tr>
+<tr class="odd">
+<td>Qwen3.5-397B-A17B</td>
+<td>94.7</td>
+<td>91.4</td>
+<td>81.3</td>
+<td>64.0</td>
+<td>42.2</td>
+<td>65.5</td>
+<td>32.3</td>
+<td>67.3</td>
+</tr>
+<tr class="even">
+<td>GPT-5.5</td>
+<td>95.5</td>
+<td>93.8</td>
+<td>92.1</td>
+<td>67.0</td>
+<td>40.4</td>
+<td>69.6</td>
+<td>29.1</td>
+<td>69.6</td>
+</tr>
+</tbody>
+</table>
+<p><em>Note: All numbers represent Pass@1 (%); </em> denotes results cited from original papers or reproduced evaluations.*</p>
+<ul>
+<li><strong>Small models deliver specialized superiority.</strong> With just <strong>4B parameters</strong>, SDRL-Qwen3-4B achieves an average accuracy of <strong>64.6%</strong>, outperforming all previously compared specialized NL-to-Opt fine-tuned models—including SIRL and OptMATH, which are eight times larger.</li>
+<li><strong>32B model rivals frontier LLMs.</strong> SDRL-Qwen3-32B reaches an average accuracy of <strong>69.7%</strong>, on par with GPT-5.5 (69.6%) and DeepSeek-V4-Pro (68.6%).</li>
+<li><strong>Significant gains on industrial-scale optimization.</strong> On MIPLIB-NL, all previously compared fine-tuned models scored below 6%, whereas SDRL’s 4B and 32B models achieve <strong>23.6% and 30.0%</strong>, respectively.</li>
+</ul>
+</section>
+<section id="frontieror-industrial-benchmark-qte-score-reaches-2.02.2-the-baseline" class="level3">
+<h3 class="anchored" data-anchor-id="frontieror-industrial-benchmark-qte-score-reaches-2.02.2-the-baseline">2. FrontierOR Industrial Benchmark: QTE Score Reaches 2.0–2.2× the Baseline</h3>
+<p>In real-world industrial settings, optimization tasks require more than a good objective value—solutions must satisfy all operational constraints and be solved efficiently within limited computational resources.</p>
+<p>To evaluate this, we test on <strong>FrontierOR</strong>, a more computationally demanding benchmark with diverse problem structures. FrontierOR incorporates independent <strong>Feasibility Verification</strong> to jointly assess execution, feasibility, solution quality, and computational efficiency under a 3,600-second time limit per instance.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Full Execution</th>
+<th>Full Feasibility</th>
+<th>Full Quality</th>
+<th>Full QTE</th>
+<th>Hard Execution</th>
+<th>Hard Feasibility</th>
+<th>Hard Quality</th>
+<th>Hard QTE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Claude Opus 4.6</td>
+<td>0.93</td>
+<td>0.62</td>
+<td>0.48</td>
+<td>0.31</td>
+<td>0.94</td>
+<td>0.60</td>
+<td>0.44</td>
+<td>0.32</td>
+</tr>
+<tr class="even">
+<td>GPT-5.3-Codex</td>
+<td>0.98</td>
+<td>0.60</td>
+<td>0.48</td>
+<td>0.26</td>
+<td>0.98</td>
+<td>0.49</td>
+<td>0.30</td>
+<td>0.18</td>
+</tr>
+<tr class="odd">
+<td>Gemini 3.1 Pro</td>
+<td>0.93</td>
+<td>0.61</td>
+<td>0.52</td>
+<td>0.25</td>
+<td>1.00</td>
+<td>0.64</td>
+<td>0.44</td>
+<td>0.22</td>
+</tr>
+<tr class="even">
+<td>DeepSeek-R1</td>
+<td>0.74</td>
+<td>0.42</td>
+<td>0.31</td>
+<td>0.17</td>
+<td>0.82</td>
+<td>0.37</td>
+<td>0.20</td>
+<td>0.11</td>
+</tr>
+<tr class="odd">
+<td><strong>SDRL-Qwen3-32B</strong></td>
+<td><strong>0.90</strong></td>
+<td><strong>0.33</strong></td>
+<td><strong>0.26</strong></td>
+<td><strong>0.18</strong></td>
+<td><strong>0.88</strong></td>
+<td><strong>0.29</strong></td>
+<td><strong>0.22</strong></td>
+<td><strong>0.22</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Notably, on the hard subset’s QTE metric, <strong>SDRL-Qwen3-32B ties Gemini 3.1 Pro and outperforms both GPT-5.3-Codex and DeepSeek-R1</strong>.</p>
+</section>
+<section id="automatic-algorithm-design-aad-from-mathematical-modeling-to-algorithm-design" class="level3">
+<h3 class="anchored" data-anchor-id="automatic-algorithm-design-aad-from-mathematical-modeling-to-algorithm-design">3. Automatic Algorithm Design (AAD): From Mathematical Modeling to Algorithm Design</h3>
+<p>To further examine whether strategy-diverse training transfers to Automatic Algorithm Design (AAD) tasks, we compare SDRL against representative LLM-based AAD frameworks, <strong>EoH (Evolution of Heuristics)</strong> and <strong>FunSearch</strong>.</p>
+<p>On Online Bin Packing, SDRL demonstrates strong algorithm generation capability and computational scalability. Across all three instance scales with capacity 500, the number of bins used by SDRL matches the reference lower bound.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>1k_C100</th>
+<th>5k_C100</th>
+<th>10k_C100</th>
+<th>1k_C500</th>
+<th>5k_C500</th>
+<th>10k_C500</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>First Fit</td>
+<td>5.32</td>
+<td>4.40</td>
+<td>4.44</td>
+<td>4.97</td>
+<td>4.27</td>
+<td>4.28</td>
+</tr>
+<tr class="even">
+<td>FunSearch</td>
+<td>3.78</td>
+<td>0.80</td>
+<td>0.33</td>
+<td>6.75</td>
+<td>1.47</td>
+<td>0.74</td>
+</tr>
+<tr class="odd">
+<td>EoH</td>
+<td>2.24</td>
+<td>0.80</td>
+<td>0.61</td>
+<td>2.13</td>
+<td>0.78</td>
+<td>0.61</td>
+</tr>
+<tr class="even">
+<td><strong>SDRL (Ours)</strong></td>
+<td><strong>0.709</strong></td>
+<td><strong>0.432</strong></td>
+<td><strong>0.313</strong></td>
+<td><strong>0.000</strong></td>
+<td><strong>0.000</strong></td>
+<td><strong>0.000</strong></td>
+</tr>
+</tbody>
+</table>
+<p><em>Note: Metric shows excess bins over the reference lower bound (%). Lower is better.</em></p>
+<p>Without task-specific evolutionary tuning, SDRL also reaches the best-known solutions with a <strong>0.000%</strong> gap on the <code>rd100</code> and <code>u159</code> instances of the <strong>Traveling Salesman Problem (TSP)</strong>, and outperforms traditional heuristics as well as neural combinatorial optimization baselines on multiple instances of <strong>Flow Shop Scheduling</strong>.</p>
+<p>These results offer initial evidence that strategy-diverse reinforcement learning can transfer to automatic algorithm design, pointing to a new direction that bridges <strong>LLM-based optimization modeling and automatic algorithm design</strong>.</p>
+</section>
+</section>
+<section id="from-learning-to-model-to-learning-to-solve-to-learning-to-improve" class="level2">
+<h2 class="anchored" data-anchor-id="from-learning-to-model-to-learning-to-solve-to-learning-to-improve">3. From Learning to Model, to Learning to Solve, to Learning to Improve</h2>
+<p>Our current experiments validate this approach primarily at the 32B scale. Next, leveraging our proprietary high-quality synthetic data, the team will scale up model sizes to build a top-tier domestic foundation model for intelligent decision-making. On the research front, we will focus on <strong>Recursive Self-Improvement (RSI)</strong>—enabling LLMs to reuse high-quality algorithms, accumulate solving experience, and leverage verifiable feedback to continuously improve both optimization algorithms and their own algorithm design capabilities, ultimately extending to open-ended business decision-making and industrial optimization workflows.</p>
+<p>Over the past two years, TokenTide AI has gradually established a three-stage technical roadmap centered on how LLMs can solve real-world, industrial-scale optimization problems:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Research Stage</th>
+<th>Representative Work</th>
+<th>Core Objective</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2025</td>
+<td>SIRL · NeurIPS 2025</td>
+<td><strong>Learning to Model</strong></td>
+</tr>
+<tr class="even">
+<td>2026</td>
+<td>SDRL · ICLR 2027</td>
+<td><strong>Learning to Solve</strong></td>
+</tr>
+<tr class="odd">
+<td>Next Stage</td>
+<td>OptRSI · In Progress</td>
+<td><strong>Learning to Improve</strong></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="about-tokentide-ai" class="level2">
+<h2 class="anchored" data-anchor-id="about-tokentide-ai">About TokenTide AI</h2>
+<p>Founded in Beijing, TokenTide AI is an AI startup focused on <strong>LLMs for Decision-Making</strong>, dedicated to the deep integration of large language models, planning, and optimization into real-world industrial scenarios.</p>
+<p>Backed by proprietary core technologies—including <strong>Instance Identity Extraction</strong>, <strong>Instance-Grounded Synthesis</strong>, <strong>Simulation-Grounded Synthesis</strong>, and <strong>Reasoning Reconstruction</strong>—the team has built a large-scale, executable, and verifiable data instance library covering business operations, industrial manufacturing, and power and energy systems. This serves as a foundational data and environment infrastructure for domain-specific LLM post-training and agent capability evaluation.</p>
+<p>Looking ahead, we will continue to invest deeply in <strong>large-scale verifiable data synthesis, RL sandboxes, automatic algorithm design, and recursive self-improvement</strong>, advancing the practical adoption of AI in complex business decision-making and industrial optimization.</p>
+
+
+</section>
+
+ ]]></description>
+  <category>LLMs</category>
+  <category>Optimization Modeling</category>
+  <category>Reinforcement Learning</category>
+  <guid>https://tokenTideAI.github.io/posts/03_sdrl.html</guid>
+  <pubDate>Thu, 17 Dec 2026 16:00:00 GMT</pubDate>
+</item>
 <item>
   <title>Harness Engineering for Optimization Modeling: Strategy, Implementation, and Expansion</title>
   <dc:creator>Yitian Chen, Yanguang Chen, Siyu Shao</dc:creator>
